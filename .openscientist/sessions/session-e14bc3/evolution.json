@@ -1,0 +1,95 @@
+{
+  "session_id": "session-e14bc3",
+  "created_at": "2026-04-28",
+  "goal": "macOS Live Stats Dashboard with 100+ metrics",
+  "missions": {
+    "backend-server": {
+      "status": "in-progress",
+      "description": "Node.js server collecting 100+ macOS stats with persistent SQLite storage and WebSocket/REST API",
+      "candidates": {
+        "systeminformation": {
+          "status": "exploring",
+          "branch": "openscientist/session-e14bc3/missions/backend-server/candidates/systeminformation",
+          "verdict": null,
+          "metrics": [
+            {
+              "metric_name": "stat_coverage",
+              "metric_type": "bar",
+              "configuration": { "indexBy": "category", "keys": ["count"], "colorScheme": "pastel1" },
+              "data": []
+            },
+            {
+              "metric_name": "collection_latency_ms",
+              "metric_type": "line",
+              "configuration": { "xScale": "time", "yScale": "linear", "colorScheme": "pastel2" },
+              "data": []
+            }
+          ]
+        },
+        "native-commands": {
+          "status": "exploring",
+          "branch": "openscientist/session-e14bc3/missions/backend-server/candidates/native-commands",
+          "verdict": null,
+          "metrics": [
+            {
+              "metric_name": "stat_coverage",
+              "metric_type": "bar",
+              "configuration": { "indexBy": "category", "keys": ["count"], "colorScheme": "pastel1" },
+              "data": []
+            },
+            {
+              "metric_name": "collection_latency_ms",
+              "metric_type": "line",
+              "configuration": { "xScale": "time", "yScale": "linear", "colorScheme": "pastel2" },
+              "data": []
+            }
+          ]
+        }
+      }
+    },
+    "frontend-dashboard": {
+      "status": "in-progress",
+      "description": "preview.html with Nivo charts, CSS variables, pastel themes, real-time live stats",
+      "candidates": {
+        "nivo-websocket": {
+          "status": "exploring",
+          "branch": "openscientist/session-e14bc3/missions/frontend-dashboard/candidates/nivo-websocket",
+          "verdict": null,
+          "metrics": [
+            {
+              "metric_name": "chart_types",
+              "metric_type": "pie",
+              "configuration": { "colorScheme": "pastel1" },
+              "data": []
+            },
+            {
+              "metric_name": "update_latency_ms",
+              "metric_type": "line",
+              "configuration": { "xScale": "time", "yScale": "linear", "colorScheme": "pastel2" },
+              "data": []
+            }
+          ]
+        },
+        "nivo-polling": {
+          "status": "exploring",
+          "branch": "openscientist/session-e14bc3/missions/frontend-dashboard/candidates/nivo-polling",
+          "verdict": null,
+          "metrics": [
+            {
+              "metric_name": "chart_types",
+              "metric_type": "pie",
+              "configuration": { "colorScheme": "pastel1" },
+              "data": []
+            },
+            {
+              "metric_name": "update_latency_ms",
+              "metric_type": "line",
+              "configuration": { "xScale": "time", "yScale": "linear", "colorScheme": "pastel2" },
+              "data": []
+            }
+          ]
+        }
+      }
+    }
+  }
+}
