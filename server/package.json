@@ -1,0 +1,18 @@
+{
+  "name": "macos-telemetry-server",
+  "version": "1.0.0",
+  "description": "Simulated macOS device telemetry streamed via WebSockets",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "dependencies": {
+    "uuid": "^9.0.1",
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}
