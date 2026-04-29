@@ -1,0 +1,140 @@
+{
+  "phases": [
+    {
+      "name": "setup",
+      "description": "Initialize worktrees and mission branches for parallel development",
+      "start_subphase": "worktree-init",
+      "subphases": [
+        { "name": "worktree-init", "description": "Create mission worktrees and base branches" }
+      ],
+      "subphase_edges": []
+    },
+    {
+      "name": "backend-telemetry",
+      "description": "Node.js server simulating 100+ macOS devices with realistic telemetry (CPU, memory, disk, processes) streamed via WebSockets",
+      "start_subphase": "simulate-devices",
+      "subphases": [
+        { "name": "simulate-devices", "description": "Device simulation engine: 100+ virtual macOS devices with realistic metric generation" },
+        { "name": "websocket-server", "description": "WebSocket server streaming per-device telemetry at ~1s intervals" },
+        { "name": "process-simulation", "description": "Realistic process tables per device (50-200 processes each)" }
+      ],
+      "subphase_edges": [
+        { "start": "simulate-devices", "end": "websocket-server" },
+        { "start": "websocket-server", "end": "process-simulation" }
+      ]
+    },
+    {
+      "name": "frontend-dashboard",
+      "description": "Sleek, high-performance dashboard visualizing 100+ live device streams with device grid, detail views, and real-time charts",
+      "start_subphase": "device-grid",
+      "subphases": [
+        { "name": "device-grid", "description": "Responsive grid of 100+ device cards with live health indicators" },
+        { "name": "detail-view", "description": "Per-device drill-down: CPU/memory/disk charts + live process table" },
+        { "name": "global-stats", "description": "Fleet-level aggregates: load distribution, alerts, top processes" }
+      ],
+      "subphase_edges": [
+        { "start": "device-grid", "end": "detail-view" },
+        { "start": "device-grid", "end": "global-stats" }
+      ]
+    },
+    {
+      "name": "integration-and-polish",
+      "description": "Wire frontend to backend, stress-test 100+ simultaneous device streams, refine UI to premium quality",
+      "start_subphase": "wire-up",
+      "subphases": [
+        { "name": "wire-up", "description": "Connect frontend WebSocket client to backend server" },
+        { "name": "performance", "description": "Optimize for 100+ device updates/sec without frame drops" },
+        { "name": "ui-polish", "description": "Typography, spacing, color, animations — premium feel" }
+      ],
+      "subphase_edges": [
+        { "start": "wire-up", "end": "performance" },
+        { "start": "performance", "end": "ui-polish" }
+      ]
+    },
+    {
+      "name": "validation",
+      "description": "Critic review and final ship check",
+      "start_subphase": "critic-review",
+      "subphases": [
+        { "name": "critic-review", "description": "Unbiased agent verifies deliverable completeness" }
+      ],
+      "subphase_edges": []
+    }
+  ],
+  "start_phase": "setup",
+  "phase_edges": [
+    { "start": "setup", "end": "backend-telemetry" },
+    { "start": "setup", "end": "frontend-dashboard" },
+    { "start": "backend-telemetry", "end": "integration-and-polish" },
+    { "start": "frontend-dashboard", "end": "integration-and-polish" },
+    { "start": "integration-and-polish", "end": "validation" }
+  ],
+  "tasks": [
+    {
+      "task_name": "init-mission-worktrees",
+      "phase": "setup",
+      "subphase": "worktree-init",
+      "status": "running"
+    },
+    {
+      "task_name": "backend-device-simulator",
+      "phase": "backend-telemetry",
+      "subphase": "simulate-devices",
+      "status": "pending"
+    },
+    {
+      "task_name": "backend-websocket-server",
+      "phase": "backend-telemetry",
+      "subphase": "websocket-server",
+      "status": "pending"
+    },
+    {
+      "task_name": "backend-process-table",
+      "phase": "backend-telemetry",
+      "subphase": "process-simulation",
+      "status": "pending"
+    },
+    {
+      "task_name": "frontend-device-grid",
+      "phase": "frontend-dashboard",
+      "subphase": "device-grid",
+      "status": "pending"
+    },
+    {
+      "task_name": "frontend-detail-view",
+      "phase": "frontend-dashboard",
+      "subphase": "detail-view",
+      "status": "pending"
+    },
+    {
+      "task_name": "frontend-global-stats",
+      "phase": "frontend-dashboard",
+      "subphase": "global-stats",
+      "status": "pending"
+    },
+    {
+      "task_name": "integration-wire-up",
+      "phase": "integration-and-polish",
+      "subphase": "wire-up",
+      "status": "pending"
+    },
+    {
+      "task_name": "integration-performance",
+      "phase": "integration-and-polish",
+      "subphase": "performance",
+      "status": "pending"
+    },
+    {
+      "task_name": "integration-ui-polish",
+      "phase": "integration-and-polish",
+      "subphase": "ui-polish",
+      "status": "pending"
+    },
+    {
+      "task_name": "validation-critic-review",
+      "phase": "validation",
+      "subphase": "critic-review",
+      "status": "pending"
+    }
+  ]
+}
